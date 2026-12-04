@@ -27,6 +27,10 @@ const i18n = {
     meta_2: 'Không Root CA',
     meta_3: 'Wi-Fi & 4G/5G',
     meta_4: 'Miễn phí 100%',
+    stat_total: 'Truy vấn 24h',
+    stat_blocked: 'Đã chặn 24h',
+    stat_rate: 'Tỷ lệ chặn',
+    stat_custom: 'Custom Block',
     filter_all: 'Tất cả',
     filter_blocked: 'Đã chặn',
     insp_foot: 'Chính sách hoạt động: <strong>5 rules</strong>',
@@ -113,6 +117,10 @@ const i18n = {
     meta_2: 'No Root CA',
     meta_3: 'Wi-Fi & Cellular',
     meta_4: '100% Free',
+    stat_total: '24h Queries',
+    stat_blocked: '24h Blocked',
+    stat_rate: 'Block Rate',
+    stat_custom: 'Custom Block',
     filter_all: 'All',
     filter_blocked: 'Blocked',
     insp_foot: 'Active policies: <strong>5 rules</strong>',
@@ -325,3 +333,54 @@ if (trAllowBtn && trBlockBtn && trStatus && trMatch) {
     trMatch.textContent = 'Security & Ads';
   });
 }
+
+// Fetch live stats from /api/stats (graceful fallback if env vars not set)
+function formatCompact(n) {
+  if (typeof n !== 'number' || Number.isNaN(n)) return '—';
+  return n.toLocaleString('en-US');
+}
+
+async function refreshLiveStats() {
+  try {
+    const res = await fetch('/api/stats');
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.ok || !data.stats) return;
+
+    const { total24h, blocked24h, blockRate, activeRules, customBlocked } = data.stats;
+    const elTotal = document.getElementById('statTotal24h');
+    const elBlocked = document.getElementById('statBlocked24h');
+    const elRate = document.getElementById('statBlockRate');
+    const elCustom = document.getElementById('statCustomCount');
+    const elFoot = document.querySelector('[data-i18n-html="insp_foot"]');
+
+    if (elTotal) elTotal.textContent = formatCompact(total24h);
+    if (elBlocked) elBlocked.textContent = formatCompact(blocked24h);
+    if (elRate) elRate.textContent = `${blockRate}%`;
+    if (elCustom) elCustom.textContent = `${customBlocked}`;
+    if (elFoot && activeRules) {
+      elFoot.innerHTML = currentLang === 'en'
+        ? `Active policies: <strong>${activeRules} rules</strong>`
+        : `Chính sách hoạt động: <strong>${activeRules} rules</strong>`;
+    }
+
+    if (Array.isArray(data.topBlocked) && data.topBlocked.length > 0) {
+      const blockedRows = document.querySelectorAll('#queryList .query-row[data-status="blocked"]');
+      data.topBlocked.forEach((item, idx) => {
+        const row = blockedRows[idx];
+        if (!row) return;
+        const domEl = row.querySelector('.q-domain');
+        const ruleEl = row.querySelector('.q-rule');
+        const latEl = row.querySelector('.q-lat');
+        if (domEl) domEl.textContent = item.domain;
+        if (ruleEl) ruleEl.textContent = item.rule || 'Blocked';
+        if (latEl) latEl.textContent = `${item.count}x`;
+      });
+    }
+  } catch {
+    // Keep static preview values on network/local file error
+  }
+}
+
+refreshLiveStats();
+setInterval(refreshLiveStats, 60000);
