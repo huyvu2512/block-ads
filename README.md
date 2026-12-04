@@ -23,7 +23,7 @@
 ---
 
 <div align="center">
-  <img src="assets/preview.png" alt="Giao diện Huyvu2512 Block Ads" width="100%">
+  <img src="public/assets/preview.png" alt="Giao diện Huyvu2512 Block Ads" width="100%">
 </div>
 
 ---
@@ -60,17 +60,20 @@ Dự án được xây dựng bởi Huy Vũ ([@huyvu2512](https://huyvu2512.io.v
 
 ```text
 block-ads/
-├── assets/
-│   ├── logo.png                  # Logo chính (favicon, og:image)
-│   ├── logo-transparent.png      # Logo nền trong suốt (tự đảo màu Sáng/Tối)
-│   └── preview.png               # Ảnh giao diện trang web
-├── profiles/
-│   └── huyvu2512.mobileconfig    # Hồ sơ DNS DoH cho iOS/macOS
-├── src/
-│   ├── style.css                 # Giao diện Swiss-grid (Light/Dark, Responsive)
-│   └── script.js                 # Theme toggle, i18n (VI/EN), DNS Inspector
-├── index.html                    # Trang chủ
-├── vercel.json                   # Rewrite /download & header .mobileconfig
+├── api/
+│   └── stats.js                  # Vercel Serverless Function lấy số liệu Cloudflare
+├── public/
+│   ├── assets/                   # Logo & ảnh preview
+│   ├── profiles/                 # Hồ sơ DNS DoH (.mobileconfig)
+│   ├── src/                      # CSS & JS giao diện
+│   ├── index.html                # Trang chủ
+│   ├── favicon.ico               # Icon web
+│   ├── robots.txt
+│   ├── site.webmanifest
+│   └── sitemap.xml
+├── .env.example                  # Hướng dẫn biến môi trường Cloudflare
+├── .gitignore
+├── vercel.json                   # Cấu hình outputDirectory, /download & header
 ├── SECURITY.md                   # Chính sách bảo mật
 ├── LICENSE                       # Giấy phép MIT
 └── README.md
