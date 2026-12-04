@@ -1129,7 +1129,10 @@ body {
     display: none;
   }
   .hero {
-    padding: 36px 0 32px;
+    padding: 20px 0 32px;
+  }
+  .network-bar {
+    margin-bottom: 24px;
   }
   .actions {
     flex-direction: column;
@@ -1139,6 +1142,12 @@ body {
   }
   .live-kpis {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .lk-item {
+    padding: 12px 14px;
+  }
+  .lk-val {
+    font-size: 1.15rem;
   }
   .pipeline-grid,
   .bento,
