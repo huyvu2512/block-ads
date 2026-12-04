@@ -75,7 +75,33 @@
   <main>
     <!-- Split Hero -->
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="container">
+        <div class="network-bar">
+          <div class="network-bar-head">
+            <span class="mono nb-title">NETWORK STATS</span>
+            <span class="live-pill mono"><span class="live-dot"></span>Live · 24h</span>
+          </div>
+          <div class="live-kpis" id="liveKpis" aria-label="Live 24h network stats">
+            <div class="lk-item">
+              <span class="mono lk-val" id="statTotal24h">—</span>
+              <span class="lk-lbl" data-i18n="stat_total">Truy vấn 24h</span>
+            </div>
+            <div class="lk-item">
+              <span class="mono lk-val lk-red" id="statBlocked24h">—</span>
+              <span class="lk-lbl" data-i18n="stat_blocked">Đã chặn 24h</span>
+            </div>
+            <div class="lk-item">
+              <span class="mono lk-val lk-green" id="statBlockRate">—</span>
+              <span class="lk-lbl" data-i18n="stat_rate">Tỷ lệ chặn</span>
+            </div>
+            <div class="lk-item">
+              <span class="mono lk-val" id="statCustomCount">—</span>
+              <span class="lk-lbl" data-i18n="stat_custom">Custom Block</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-grid">
         <div class="hero-copy">
           <div class="status-line">
             <span class="pulse"></span>
@@ -107,25 +133,6 @@
             <span class="chip" data-i18n="meta_2">Không Root CA</span>
             <span class="chip" data-i18n="meta_3">Wi-Fi &amp; 4G/5G</span>
             <span class="chip" data-i18n="meta_4">Miễn phí 100%</span>
-          </div>
-
-          <div class="live-kpis" id="liveKpis" aria-label="Live 24h network stats">
-            <div class="lk-item">
-              <span class="mono lk-val" id="statTotal24h">—</span>
-              <span class="lk-lbl" data-i18n="stat_total">Truy vấn 24h</span>
-            </div>
-            <div class="lk-item">
-              <span class="mono lk-val lk-red" id="statBlocked24h">—</span>
-              <span class="lk-lbl" data-i18n="stat_blocked">Đã chặn 24h</span>
-            </div>
-            <div class="lk-item">
-              <span class="mono lk-val lk-green" id="statBlockRate">—</span>
-              <span class="lk-lbl" data-i18n="stat_rate">Tỷ lệ chặn</span>
-            </div>
-            <div class="lk-item">
-              <span class="mono lk-val" id="statCustomCount">—</span>
-              <span class="lk-lbl" data-i18n="stat_custom">Custom Block</span>
-            </div>
           </div>
         </div>
 
@@ -215,6 +222,7 @@
             <span class="mono">No MITM · No Root CA</span>
           </div>
         </div>
+      </div>
       </div>
     </section>
 

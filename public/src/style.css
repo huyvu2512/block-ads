@@ -206,9 +206,33 @@ body {
 
 /* Hero */
 .hero {
-  padding: 60px 0 56px;
+  padding: 28px 0 56px;
   border-bottom: 1px solid var(--border);
   background: var(--hero-grad);
+}
+
+.network-bar {
+  margin-bottom: 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.network-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  background: var(--subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.nb-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--muted);
 }
 
 .hero-grid {
@@ -370,20 +394,18 @@ body {
 .live-kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 18px;
+  gap: 1px;
+  background: var(--border);
 }
 
 .lk-item {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px 12px;
+  padding: 14px 18px;
 }
 
 .lk-val {
   display: block;
-  font-size: 1.02rem;
+  font-size: 1.35rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text);

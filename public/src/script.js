@@ -334,10 +334,26 @@ if (trAllowBtn && trBlockBtn && trStatus && trMatch) {
   });
 }
 
-// Fetch live stats from /api/stats (graceful fallback if env vars not set)
-function formatCompact(n) {
-  if (typeof n !== 'number' || Number.isNaN(n)) return '—';
-  return n.toLocaleString('en-US');
+// Fetch live stats from /api/stats with smooth count-up animation
+const prevStatValues = {};
+
+function animateValue(el, key, target, formatter, duration = 900) {
+  if (!el || typeof target !== 'number' || Number.isNaN(target)) return;
+  const startVal = typeof prevStatValues[key] === 'number' ? prevStatValues[key] : 0;
+  if (startVal === target && el.textContent !== '—') return;
+  prevStatValues[key] = target;
+
+  const startTime = performance.now();
+  function tick(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = startVal + (target - startVal) * eased;
+    el.textContent = formatter(current, progress === 1);
+    if (progress < 1) {
+      requestAnimationFrame(tick);
+    }
+  }
+  requestAnimationFrame(tick);
 }
 
 async function refreshLiveStats() {
@@ -354,10 +370,10 @@ async function refreshLiveStats() {
     const elCustom = document.getElementById('statCustomCount');
     const elFoot = document.querySelector('[data-i18n-html="insp_foot"]');
 
-    if (elTotal) elTotal.textContent = formatCompact(total24h);
-    if (elBlocked) elBlocked.textContent = formatCompact(blocked24h);
-    if (elRate) elRate.textContent = `${blockRate}%`;
-    if (elCustom) elCustom.textContent = `${customBlocked}`;
+    animateValue(elTotal, 'total24h', total24h, (v) => Math.round(v).toLocaleString('en-US'));
+    animateValue(elBlocked, 'blocked24h', blocked24h, (v) => Math.round(v).toLocaleString('en-US'));
+    animateValue(elRate, 'blockRate', blockRate, (v, done) => `${done ? blockRate : v.toFixed(1)}%`);
+    animateValue(elCustom, 'customBlocked', customBlocked, (v) => `${Math.round(v)}`);
     if (elFoot && activeRules) {
       elFoot.innerHTML = currentLang === 'en'
         ? `Active policies: <strong>${activeRules} rules</strong>`
